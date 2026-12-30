@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bezier-cruise-missile"
+version = "1.0.0"
+description = "A planar point-mass cruise-missile trajectory simulation using cubic Bézier terminal guidance."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE.txt" }
+dependencies = [
+    "matplotlib",
+    "numpy",
+    "scipy",
+]
+
+[project.scripts]
+cruise-missile = "driver:main"
+
+[tool.setuptools]
+py-modules = ["driver"]
+
+[tool.setuptools.packages.find]
+include = ["src*"]
